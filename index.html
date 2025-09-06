@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack LMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header with Login Toggle -->
+    <header class="lms-header">
+        <div class="container">
+            <div class="logo">
+                <h1>EduTrack</h1>
+                <p>Learning Management System</p>
+            </div>
+            <button id="login-toggle" class="btn btn-outline" aria-expanded="false" aria-controls="login-form">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-btn" aria-label="Close login form">&times;</button>
+            <form id="login-form" class="login-form">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Log In</button>
+                <div class="form-footer">
+                    <a href="#">Forgot password?</a>
+                    <a href="#">Register as new user</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Dashboard Header -->
+        <section class="dashboard-header">
+            <h2>Dashboard</h2>
+            <div class="user-greeting">
+                <p>Hello, <span id="username">Guest</span></p>
+            </div>
+        </section>
+
+        <!-- Announcements Panel -->
+        <section class="announcements-panel card">
+            <div class="panel-header">
+                <h3><i class="fas fa-bullhorn"></i> Announcements</h3>
+                <button class="btn btn-icon" aria-label="View all announcements">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+            <div class="announcement-list">
+                <article class="announcement">
+                    <div class="announcement-badge urgent">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <h4>System Maintenance Tonight</h4>
+                        <p class="meta">Posted by Admin • Today, 10:30 AM</p>
+                        <p>The LMS will be unavailable from 11 PM to 2 AM for scheduled maintenance.</p>
+                    </div>
+                </article>
+                <article class="announcement">
+                    <div class="announcement-badge">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <h4>New Course Available</h4>
+                        <p class="meta">Posted by Dr. Smith • Yesterday, 3:45 PM</p>
+                        <p>"Advanced Data Structures" is now open for enrollment.</p>
+                    </div>
+                </article>
+                <article class="announcement">
+                    <div class="announcement-badge">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <h4>Assignment Deadline Extended</h4>
+                        <p class="meta">Posted by Prof. Johnson • May 15, 5:20 PM</p>
+                        <p>The deadline for Module 3 assignment has been extended to May 25th.</p>
+                    </div>
+                </article>
+            </div>
+            <button class="btn btn-text">View All Announcements</button>
+        </section>
+
+        <!-- Courses Overview -->
+        <section class="courses-section">
+            <div class="section-header">
+                <h3>My Courses</h3>
+                <div class="view-options">
+                    <button class="btn btn-icon active" aria-label="Grid view">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="btn btn-icon" aria-label="List view">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="course-grid">
+                <!-- Course Card 1 -->
+                <div class="course-card card">
+                    <div class="course-badge">In Progress</div>
+                    <div class="course-image" style="background-color: #4e73df;">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="course-content">
+                        <h4>Web Development Fundamentals</h4>
+                        <p class="instructor">Dr. Sarah Johnson</p>
+                        <p class="description">Learn HTML, CSS, and JavaScript to build modern web applications.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 65%;"></div>
+                            <span>65% complete</span>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn btn-primary">Continue</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-card card">
+                    <div class="course-badge">New</div>
+                    <div class="course-image" style="background-color: #1cc88a;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="course-content">
+                        <h4>Data Science Essentials</h4>
+                        <p class="instructor">Prof. Michael Chen</p>
+                        <p class="description">Introduction to data analysis, visualization, and machine learning.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 15%;"></div>
+                            <span>15% complete</span>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn btn-primary">Continue</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-card card">
+                    <div class="course-badge">Completed</div>
+                    <div class="course-image" style="background-color: #f6c23e;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="course-content">
+                        <h4>Academic Writing</h4>
+                        <p class="instructor">Dr. Emily Wilson</p>
+                        <p class="description">Master the skills needed for effective academic research and writing.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 100%;"></div>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn btn-primary">Review</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="course-card card">
+                    <div class="course-image" style="background-color: #e74a3b;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="course-content">
+                        <h4>Introduction to Psychology</h4>
+                        <p class="instructor">Prof. David Miller</p>
+                        <p class="description">Explore the fundamental concepts of human behavior and mental processes.</p>
+                        <button class="btn btn-primary btn-block">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="lms-footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Help Center</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 EduTrack LMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
